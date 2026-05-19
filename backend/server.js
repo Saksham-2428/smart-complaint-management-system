@@ -14,12 +14,14 @@ const app = express();
 
 // ─── Middleware ────────────────────────────────────────────────
 app.use(cors({
-  origin: process.env.NODE_ENV === "production"
-    ? ["https://complaint-frontend.onrender.com", /\.onrender\.com$/]
-    : "*",
+  origin: [
+    "https://complaint-frontend-ytxq.onrender.com",
+    "http://localhost:3000"
+  ],
   methods: ["GET", "POST", "PUT", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"],
 }));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -44,7 +46,10 @@ app.get("/", (req, res) => {
 
 // 404 handler
 app.use((req, res) => {
-  res.status(404).json({ success: false, message: `Route ${req.originalUrl} not found` });
+  res.status(404).json({
+    success: false,
+    message: `Route ${req.originalUrl} not found`
+  });
 });
 
 // Global error handler (must be last)
@@ -52,6 +57,7 @@ app.use(errorHandler);
 
 // ─── Start Server ──────────────────────────────────────────────
 const PORT = process.env.PORT || 5000;
+
 app.listen(PORT, () => {
   console.log(`\n🚀 Server running on port ${PORT}`);
   console.log(`📍 Local: http://localhost:${PORT}`);
