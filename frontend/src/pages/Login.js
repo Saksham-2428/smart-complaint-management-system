@@ -59,9 +59,7 @@ const Login = () => {
           Don't have an account? <Link to="/signup" style={{ color: "var(--primary)", fontWeight: 600 }}>Sign up</Link>
         </p>
 
-        <div style={{ marginTop: "1.5rem", padding: "1rem", background: "var(--bg)", borderRadius: "var(--radius-sm)", fontSize: "0.8rem", color: "var(--text-muted)" }}>
-          <strong>Demo Admin:</strong> admin@test.com / admin123
-        </div>
+
       </div>
     </div>
   );
